@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+data/media/**/*.f32
+.env.local
+data/*.sqlite
+data/*.sqlite-*
+*.log
+.DS_Store
+coverage/

@@ -1,0 +1,21 @@
+name: Music model available
+description: Tell us a documented xAI music model so the adapter can be pointed at it.
+labels: ["generation"]
+body:
+  - type: input
+    attributes:
+      label: Docs URL
+      description: The docs.x.ai page that names the model, the path, the output format, and the price.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Model id
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Limits and price
+      description: Duration range, concurrency, and price per track or per second. Quote the page. Do not guess.
+    validations:
+      required: true

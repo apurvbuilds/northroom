@@ -1,0 +1,32 @@
+{
+  "name": "northroom",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Open-source background music library with an xAI generation pipeline, S3 delivery, and a discovery site.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx src/http/server.ts",
+    "dev": "tsx watch src/http/server.ts",
+    "seed": "tsx src/catalog/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/**/*.test.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.965.0",
+    "@aws-sdk/lib-storage": "^3.965.0",
+    "@aws-sdk/s3-request-presigner": "^3.965.0",
+    "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
