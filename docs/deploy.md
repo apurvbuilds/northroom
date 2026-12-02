@@ -38,9 +38,9 @@ The IAM user should be limited to the one bucket: `s3:PutObject`, `s3:GetObject`
 ## Process
 
 ```bash
-npm ci
-npm run seed   # only for a demonstration catalogue
-npm start
+pnpm install --frozen-lockfile
+pnpm run seed   # only for a demonstration catalogue
+pnpm start
 ```
 
 Put a reverse proxy on `PORT`. The process does not terminate TLS.

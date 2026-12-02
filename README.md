@@ -13,7 +13,7 @@ The software is [Apache-2.0](LICENSE). Audio has its own terms, printed on each 
 - Queue a generation from a written brief, once a documented music model exists.
 - Hold every generated file for a person to approve.
 
-Seed tracks ship so the product can be heard. They are synthesized by `npm run seed` and marked **CC0 1.0**. They are not xAI generations.
+Seed tracks ship so the product can be heard. They are synthesized by `pnpm run seed` and marked **CC0 1.0**. They are not xAI generations.
 
 ## What xAI publishes
 
@@ -82,10 +82,10 @@ The browser never receives `XAI_API_KEY` or AWS credentials. Playback uses a loc
 Node 22 or newer, and `ffmpeg` on `PATH` if you seed or score audio.
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env
-npm run seed
-npm start
+pnpm run seed
+pnpm start
 ```
 
 Open http://127.0.0.1:8787.
@@ -93,8 +93,8 @@ Open http://127.0.0.1:8787.
 Add your xAI key to `.env` when you have one. Leave `XAI_MUSIC_MODEL` empty until the docs name a music model. The desk at `/admin` explains the closed state in the page itself.
 
 ```bash
-npm test
-npm run typecheck
+pnpm test
+pnpm run typecheck
 ```
 
 ## Deploy
@@ -106,7 +106,7 @@ The app is one Node process plus a SQLite file, or SQLite plus S3.
 3. Put CloudFront, or any S3-compatible CDN, in front of published objects. Set `S3_PUBLIC_BASE_URL`.
 4. Set `ADMIN_TOKEN` before the process is reachable beyond your machine. Without it, the desk is open, which is acceptable only on localhost.
 5. Set `PUBLIC_BASE_URL` to the public origin so canonical URLs, Open Graph tags, and the sitemap match the site.
-6. Run `npm run seed` once if you want the CC0 demonstration catalogue. Skip it on a production library that should contain only reviewed generations.
+6. Run `pnpm run seed` once if you want the CC0 demonstration catalogue. Skip it on a production library that should contain only reviewed generations.
 7. Keep `MUSIC_CONCURRENCY` at 1 until you have read your console limits.
 
 SQLite is the catalogue. It is the right store for one instance. A second app server needs a shared database; that move is not wired, and pretending SQLite is shared would lose jobs.
@@ -114,7 +114,7 @@ SQLite is the catalogue. It is the right store for one instance. A second app se
 ## Licenses, stated separately
 
 1. **This repository.** Apache License 2.0.
-2. **Seed audio and SVG covers produced by `npm run seed`.** CC0 1.0. The track page says so. They are original synthesis, not scraped music and not model output.
+2. **Seed audio and SVG covers produced by `pnpm run seed`.** CC0 1.0. The track page says so. They are original synthesis, not scraped music and not model output.
 3. **Audio generated through an API account.** Governed by that provider’s terms at generation time. Northroom stores the provider name and a summary. It does not add a royalty-free grant.
 
 Enterprise API terms, as summarized from xAI’s public legal pages, assign output to the customer and forbid using the API to run a competing model service. Consumer terms differ. Read the terms that bind the key you put in `.env` before you tell a creator they may use a file in a client project. Attribution is optional in this app unless the track’s own license text requires it.

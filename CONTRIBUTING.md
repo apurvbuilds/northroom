@@ -5,11 +5,11 @@ Northroom welcomes patches that make the catalogue more trustworthy or the desk 
 ## Setup
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env
-npm run seed
-npm test
-npm start
+pnpm run seed
+pnpm test
+pnpm start
 ```
 
 You do not need an xAI key to work on the site, search, player, or scheduler tests.
@@ -24,7 +24,7 @@ You do not need an xAI key to work on the site, search, player, or scheduler tes
 
 ## Tests
 
-`npm test` covers the queue, spend cap, retry behavior, the closed music client, search, and the HTTP pages. Add a test next to the module you change. A browser-facing change should be exercised against `npm start` as well.
+`pnpm test` covers the queue, spend cap, retry behavior, the closed music client, search, and the HTTP pages. Add a test next to the module you change. A browser-facing change should be exercised against `pnpm start` as well.
 
 ## Commits
 
